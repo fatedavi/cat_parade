@@ -1,0 +1,396 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: transparent; }
+  .cat-scene {
+    background: linear-gradient(180deg, #0d1117 0%, #161b22 60%, #1a2030 100%);
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    padding: 20px 0 12px;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Fira Code', monospace;
+  }
+  .scene-header {
+    text-align: center;
+    color: #58a6ff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 0.9; }
+  }
+  .ground {
+    position: relative;
+    height: 160px;
+    overflow: hidden;
+    background: linear-gradient(180deg, transparent 0%, #1a2030 100%);
+  }
+  .ground-line {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #30363d 10%, #30363d 90%, transparent);
+  }
+  .ground-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: #10151f;
+    border-top: 1px solid #21262d;
+  }
+  .moon {
+    position: absolute;
+    top: 12px;
+    right: 60px;
+    width: 28px;
+    height: 28px;
+    background: #ffd60a;
+    border-radius: 50%;
+    box-shadow: 0 0 16px #ffd60a55, 0 0 32px #ffd60a22;
+    opacity: 0.9;
+  }
+  .moon::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 20px;
+    height: 20px;
+    background: #1a2030;
+    border-radius: 50%;
+  }
+  /* CAT SVG walking lane */
+  .cat-lane {
+    position: absolute;
+    bottom: 42px;
+    left: 0;
+    width: 100%;
+    height: 80px;
+  }
+  .cat-wrapper {
+    position: absolute;
+    bottom: 0;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .cat-wrapper.walk-right {
+    animation-name: walkRight;
+  }
+  .cat-wrapper.walk-left {
+    animation-name: walkLeft;
+  }
+  @keyframes walkRight {
+    from { left: -90px; }
+    to { left: calc(100% + 10px); }
+  }
+  @keyframes walkLeft {
+    from { right: -90px; left: auto; transform: scaleX(-1); }
+    to { right: calc(100% + 10px); left: auto; transform: scaleX(-1); }
+  }
+  .cat-svg {
+    width: 72px;
+    height: 72px;
+  }
+  /* Sitting cat */
+  .sit-cat {
+    position: absolute;
+    bottom: 42px;
+    animation: sitBob 3s ease-in-out infinite;
+  }
+  @keyframes sitBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  /* Floating zzz */
+  .zzz {
+    position: absolute;
+    font-size: 11px;
+    color: #8b949e;
+    font-family: 'Fira Code', monospace;
+    animation: floatZzz 2.5s ease-in-out infinite;
+    opacity: 0;
+  }
+  .zzz:nth-child(1) { animation-delay: 0s; }
+  .zzz:nth-child(2) { animation-delay: 0.8s; font-size: 13px; }
+  .zzz:nth-child(3) { animation-delay: 1.6s; font-size: 15px; }
+  @keyframes floatZzz {
+    0% { opacity: 0; transform: translate(0, 0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(10px, -24px); }
+  }
+  /* Paw prints */
+  .paw-trail {
+    position: absolute;
+    bottom: 38px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .paw {
+    position: absolute;
+    width: 7px;
+    height: 6px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: #30363d;
+    animation: pawFade 4s ease-out infinite;
+    opacity: 0;
+  }
+  @keyframes pawFade {
+    0% { opacity: 0; }
+    15% { opacity: 0.6; }
+    80% { opacity: 0.3; }
+    100% { opacity: 0; }
+  }
+  /* Label strip */
+  .label-strip {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px 0;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: #8b949e;
+    font-family: 'Fira Code', monospace;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .badge:hover {
+    border-color: #58a6ff;
+    color: #58a6ff;
+    background: #1f3a5f44;
+  }
+  .badge.orange { border-color: #f0883e44; color: #f0883e; background: #2a1f1044; }
+  .badge.green { border-color: #3fb95044; color: #3fb950; background: #142a1a44; }
+  .badge.blue { border-color: #58a6ff44; color: #58a6ff; background: #1f3a5f44; }
+  .badge.purple { border-color: #bc8cff44; color: #bc8cff; background: #2a1f4044; }
+</style>
+
+<div class="cat-scene">
+  <div id="stars-container"></div>
+  <div class="scene-header">🐾 Cat Parade — Davi's Den</div>
+  <div class="moon"></div>
+  <div class="ground">
+    <div class="ground-line"></div>
+    <div class="ground-fill"></div>
+    <div class="cat-lane">
+
+      <!-- Walking cat 1: black cat, slow -->
+      <div class="cat-wrapper walk-right" style="animation-duration:9s; animation-delay:0s; bottom:0;">
+        <svg class="cat-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g id="black-cat">
+            <!-- body -->
+            <ellipse cx="36" cy="46" rx="18" ry="12" fill="#1a1a2e"/>
+            <!-- head -->
+            <ellipse cx="52" cy="34" rx="12" ry="11" fill="#1a1a2e"/>
+            <!-- ears -->
+            <polygon points="43,25 40,18 47,22" fill="#1a1a2e"/>
+            <polygon points="59,25 57,18 63,22" fill="#1a1a2e"/>
+            <!-- inner ear -->
+            <polygon points="43.5,24 41.5,19.5 46.5,22.5" fill="#ff9999" opacity="0.7"/>
+            <polygon points="59,24 57.5,19.5 62,22.5" fill="#ff9999" opacity="0.7"/>
+            <!-- eyes -->
+            <ellipse cx="48" cy="33" rx="2.5" ry="3" fill="#00f5d4"/>
+            <ellipse cx="57" cy="33" rx="2.5" ry="3" fill="#00f5d4"/>
+            <ellipse cx="48" cy="33" rx="1" ry="2" fill="#000"/>
+            <ellipse cx="57" cy="33" rx="1" ry="2" fill="#000"/>
+            <!-- nose -->
+            <ellipse cx="52.5" cy="37" rx="1.2" ry="0.8" fill="#ff9999"/>
+            <!-- whiskers -->
+            <line x1="53" y1="37" x2="65" y2="35" stroke="#555" stroke-width="0.7"/>
+            <line x1="53" y1="37" x2="65" y2="38" stroke="#555" stroke-width="0.7"/>
+            <line x1="52" y1="37" x2="40" y2="35" stroke="#555" stroke-width="0.7"/>
+            <line x1="52" y1="37" x2="40" y2="38" stroke="#555" stroke-width="0.7"/>
+            <!-- tail -->
+            <path d="M18 46 Q8 38 12 30 Q16 22 20 28" stroke="#1a1a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- legs walking animation -->
+            <g style="animation: legWalk 0.5s ease-in-out infinite alternate; transform-origin: 30px 54px;">
+              <rect x="27" y="54" width="5" height="10" rx="2.5" fill="#1a1a2e"/>
+              <rect x="37" y="54" width="5" height="10" rx="2.5" fill="#1a1a2e"/>
+            </g>
+            <g style="animation: legWalk 0.5s ease-in-out infinite alternate-reverse; transform-origin: 30px 54px;">
+              <rect x="20" y="52" width="5" height="10" rx="2.5" fill="#1a1a2e"/>
+              <rect x="44" y="52" width="5" height="10" rx="2.5" fill="#1a1a2e"/>
+            </g>
+          </g>
+          <style>
+            @keyframes legWalk {
+              from { transform: rotate(-12deg); }
+              to { transform: rotate(12deg); }
+            }
+          </style>
+        </svg>
+      </div>
+
+      <!-- Walking cat 2: orange cat, fast -->
+      <div class="cat-wrapper walk-right" style="animation-duration:6s; animation-delay:3s; bottom:0;">
+        <svg class="cat-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- body -->
+          <ellipse cx="36" cy="46" rx="18" ry="12" fill="#e07a10"/>
+          <!-- stripes -->
+          <path d="M24 40 Q30 44 36 40" stroke="#c5630a" stroke-width="2" fill="none" opacity="0.5"/>
+          <path d="M36 40 Q42 44 48 40" stroke="#c5630a" stroke-width="2" fill="none" opacity="0.5"/>
+          <!-- head -->
+          <ellipse cx="52" cy="34" rx="12" ry="11" fill="#e07a10"/>
+          <!-- stripes on head -->
+          <path d="M48 26 L49 30" stroke="#c5630a" stroke-width="1.5" opacity="0.6"/>
+          <path d="M52 25 L52 29" stroke="#c5630a" stroke-width="1.5" opacity="0.6"/>
+          <path d="M56 26 L55 30" stroke="#c5630a" stroke-width="1.5" opacity="0.6"/>
+          <!-- ears -->
+          <polygon points="43,25 40,18 47,22" fill="#e07a10"/>
+          <polygon points="59,25 57,18 63,22" fill="#e07a10"/>
+          <polygon points="43.5,24 41.5,19.5 46.5,22.5" fill="#ffccaa" opacity="0.8"/>
+          <polygon points="59,24 57.5,19.5 62,22.5" fill="#ffccaa" opacity="0.8"/>
+          <!-- eyes -->
+          <ellipse cx="48" cy="33" rx="2.5" ry="3" fill="#f0c040"/>
+          <ellipse cx="57" cy="33" rx="2.5" ry="3" fill="#f0c040"/>
+          <ellipse cx="48" cy="33" rx="1" ry="2" fill="#000"/>
+          <ellipse cx="57" cy="33" rx="1" ry="2" fill="#000"/>
+          <!-- nose -->
+          <ellipse cx="52.5" cy="37" rx="1.2" ry="0.8" fill="#ff7799"/>
+          <!-- whiskers -->
+          <line x1="53" y1="37" x2="65" y2="35" stroke="#aa7733" stroke-width="0.7"/>
+          <line x1="53" y1="37" x2="65" y2="38" stroke="#aa7733" stroke-width="0.7"/>
+          <line x1="52" y1="37" x2="40" y2="35" stroke="#aa7733" stroke-width="0.7"/>
+          <line x1="52" y1="37" x2="40" y2="38" stroke="#aa7733" stroke-width="0.7"/>
+          <!-- tail -->
+          <path d="M18 46 Q8 38 12 30 Q16 22 20 28" stroke="#e07a10" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- legs -->
+          <g style="animation: legWalk 0.35s ease-in-out infinite alternate; transform-origin: 30px 54px;">
+            <rect x="27" y="54" width="5" height="10" rx="2.5" fill="#c5630a"/>
+            <rect x="37" y="54" width="5" height="10" rx="2.5" fill="#c5630a"/>
+          </g>
+          <g style="animation: legWalk 0.35s ease-in-out infinite alternate-reverse; transform-origin: 30px 54px;">
+            <rect x="20" y="52" width="5" height="10" rx="2.5" fill="#c5630a"/>
+            <rect x="44" y="52" width="5" height="10" rx="2.5" fill="#c5630a"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Sitting cat center with zzz (sleeping) -->
+      <div class="sit-cat" style="left: 50%; transform: translateX(-50%);">
+        <svg width="60" height="65" viewBox="0 0 60 65" fill="none">
+          <!-- body sitting -->
+          <ellipse cx="30" cy="50" rx="16" ry="11" fill="#6e40c9"/>
+          <!-- sitting paws -->
+          <ellipse cx="21" cy="58" rx="6" ry="4" fill="#5a32a8"/>
+          <ellipse cx="39" cy="58" rx="6" ry="4" fill="#5a32a8"/>
+          <!-- head -->
+          <ellipse cx="30" cy="30" rx="12" ry="11" fill="#6e40c9"/>
+          <!-- ears up -->
+          <polygon points="20,21 17,12 25,19" fill="#6e40c9"/>
+          <polygon points="40,21 43,12 35,19" fill="#6e40c9"/>
+          <polygon points="20.5,20 18,13.5 24,19" fill="#ffaabb" opacity="0.7"/>
+          <polygon points="39.5,20 42,13.5 36,19" fill="#ffaabb" opacity="0.7"/>
+          <!-- closed eyes (sleeping) -->
+          <path d="M24 29 Q26.5 27 29 29" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M31 29 Q33.5 27 36 29" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- nose -->
+          <ellipse cx="30" cy="33" rx="1.2" ry="0.8" fill="#ff99bb"/>
+          <!-- whiskers -->
+          <line x1="30" y1="33" x2="42" y2="31" stroke="#9966cc" stroke-width="0.7"/>
+          <line x1="30" y1="33" x2="42" y2="34" stroke="#9966cc" stroke-width="0.7"/>
+          <line x1="30" y1="33" x2="18" y2="31" stroke="#9966cc" stroke-width="0.7"/>
+          <line x1="30" y1="33" x2="18" y2="34" stroke="#9966cc" stroke-width="0.7"/>
+          <!-- tail curled -->
+          <path d="M46 50 Q56 44 52 38 Q48 32 44 38" stroke="#6e40c9" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <!-- zzz bubbles -->
+        <div style="position:absolute; left:52px; top:0;">
+          <span class="zzz" style="left:0; top:18px;">z</span>
+          <span class="zzz" style="left:4px; top:8px;">z</span>
+          <span class="zzz" style="left:8px; top:-4px;">z</span>
+        </div>
+      </div>
+
+      <!-- Walking cat 3: white/grey going left -->
+      <div class="cat-wrapper walk-left" style="animation-duration:8s; animation-delay:1.5s; bottom:0;">
+        <svg class="cat-svg" viewBox="0 0 72 72" fill="none">
+          <ellipse cx="36" cy="46" rx="18" ry="12" fill="#d0d0d0"/>
+          <!-- spots -->
+          <ellipse cx="32" cy="43" rx="4" ry="3" fill="#aaa" opacity="0.4"/>
+          <ellipse cx="42" cy="48" rx="3" ry="2" fill="#aaa" opacity="0.4"/>
+          <ellipse cx="52" cy="34" rx="12" ry="11" fill="#e0e0e0"/>
+          <polygon points="43,25 40,18 47,22" fill="#d0d0d0"/>
+          <polygon points="59,25 57,18 63,22" fill="#d0d0d0"/>
+          <polygon points="43.5,24 41.5,19.5 46.5,22.5" fill="#ffb3c6" opacity="0.8"/>
+          <polygon points="59,24 57.5,19.5 62,22.5" fill="#ffb3c6" opacity="0.8"/>
+          <ellipse cx="48" cy="33" rx="2.5" ry="3" fill="#88aaff"/>
+          <ellipse cx="57" cy="33" rx="2.5" ry="3" fill="#88aaff"/>
+          <ellipse cx="48" cy="33" rx="1" ry="2" fill="#000"/>
+          <ellipse cx="57" cy="33" rx="1" ry="2" fill="#000"/>
+          <ellipse cx="52.5" cy="37" rx="1.2" ry="0.8" fill="#ffaacc"/>
+          <line x1="53" y1="37" x2="65" y2="35" stroke="#bbb" stroke-width="0.7"/>
+          <line x1="53" y1="37" x2="65" y2="38" stroke="#bbb" stroke-width="0.7"/>
+          <line x1="52" y1="37" x2="40" y2="35" stroke="#bbb" stroke-width="0.7"/>
+          <line x1="52" y1="37" x2="40" y2="38" stroke="#bbb" stroke-width="0.7"/>
+          <path d="M18 46 Q8 38 12 30 Q16 22 20 28" stroke="#d0d0d0" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g style="animation: legWalk 0.45s ease-in-out infinite alternate; transform-origin: 30px 54px;">
+            <rect x="27" y="54" width="5" height="10" rx="2.5" fill="#bbb"/>
+            <rect x="37" y="54" width="5" height="10" rx="2.5" fill="#bbb"/>
+          </g>
+          <g style="animation: legWalk 0.45s ease-in-out infinite alternate-reverse; transform-origin: 30px 54px;">
+            <rect x="20" y="52" width="5" height="10" rx="2.5" fill="#bbb"/>
+            <rect x="44" y="52" width="5" height="10" rx="2.5" fill="#bbb"/>
+          </g>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tech badge strip -->
+  <div class="label-strip">
+    <span class="badge orange">Laravel</span>
+    <span class="badge orange">PHP</span>
+    <span class="badge blue">MySQL</span>
+    <span class="badge">JavaScript</span>
+    <span class="badge blue">Docker</span>
+    <span class="badge purple">Backend Dev</span>
+    <span class="badge green">Open to Work</span>
+  </div>
+</div>
+
+<script>
+  const container = document.getElementById('stars-container');
+  if (container) {
+    const scene = container.closest('.cat-scene');
+    for (let i = 0; i < 30; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      star.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        top: ${Math.random() * 55}%;
+        left: ${Math.random() * 100}%;
+        animation-delay: ${Math.random() * 3}s;
+        animation-duration: ${1.5 + Math.random() * 2}s;
+      `;
+      scene.insertBefore(star, scene.firstChild.nextSibling);
+    }
+  }
+</script>
